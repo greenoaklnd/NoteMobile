@@ -65,16 +65,28 @@ export default function DailyViewScreen() {
           <TouchableOpacity
             style={{
               width: "48%",
-              backgroundColor: "#eee",
+              backgroundColor: "#f0f0f0", // MATCH AddNoteScreen
               padding: 12,
               marginBottom: 12,
-              borderRadius: 10,
+              borderRadius: 8, // same smooth rounded look
+              borderWidth: 1,
+              borderColor: "#ddd",
             }}
+
+
             onPress={() =>
               navigation.navigate("AddNoteScreen", { category: item.category })
             }
           >
-            <Text style={{ fontSize: 16, fontWeight: "bold", marginBottom: 8 }}>
+            {/* Centered title */}
+            <Text
+              style={{
+                fontSize: 16,
+                fontWeight: "bold",
+                marginBottom: 8,
+                textAlign: "center", // <-- added this
+              }}
+            >
               {item.category}
             </Text>
 
@@ -88,6 +100,7 @@ export default function DailyViewScreen() {
               ))
             )}
           </TouchableOpacity>
+
         )}
       />
     </View>
